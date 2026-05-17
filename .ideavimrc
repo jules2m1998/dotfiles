@@ -1,0 +1,117 @@
+" ============================================================
+" .ideavimrc — Based on Neovim/LazyVim config
+" ============================================================
+
+" Leader key
+let mapleader = " "
+
+" ============================================================
+" Options
+" ============================================================
+
+set scrolloff=8
+set clipboard-=ideaput   " Vim registers separate from system clipboard
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+set number
+set relativenumber
+set showmode
+
+" ============================================================
+" Emulated plugins
+" ============================================================
+
+set surround       " cs, ds, ysiwf (like nvim-surround)
+set commentary     " gcc to comment (like mini.comment)
+set multiple-cursors
+
+" ============================================================
+" Modes — Arrow keys disabled (use hjkl)
+" ============================================================
+
+noremap <Up>    <Nop>
+noremap <Down>  <Nop>
+noremap <Left>  <Nop>
+noremap <Right> <Nop>
+
+" ============================================================
+" Insert mode
+" ============================================================
+
+" jk to exit insert mode
+imap jk <Esc>
+
+" ============================================================
+" Normal mode
+" ============================================================
+
+" Clear search highlight
+nmap <Esc> :nohlsearch<CR>
+
+" Save / Quit
+nmap <leader>w :w<CR>
+nmap <leader>q :q<CR>
+
+" Move lines up/down (macOS: Option+j = ∆, Option+k = ˚)
+nmap ∆ <Action>(MoveLineDown)
+nmap ˚ <Action>(MoveLineUp)
+
+" Folding
+nmap za <Action>(ExpandCollapseToggleAction)
+nmap zM <Action>(CollapseAllRegions)
+nmap zR <Action>(ExpandAllRegions)
+
+" Go to definition / declaration
+nmap gd <Action>(GotoDeclaration)
+nmap gD <Action>(GotoDeclaration)
+nmap gr <Action>(FindUsages)
+
+" Rename symbol (like <leader>cr)
+nmap <leader>cr <Action>(RenameElement)
+
+" Code actions (like <leader>ca)
+nmap <leader>ca <Action>(ShowIntentionActions)
+
+" Format file (like <leader>cf)
+nmap <leader>cf <Action>(ReformatCode)
+
+" File explorer (like <leader>e)
+nmap <leader>e <Action>(ActivateProjectToolWindow)
+
+" Find file (like <leader>ff)
+nmap <leader>ff <Action>(GotoFile)
+
+" Grep in files (like <leader>fg)
+nmap <leader>fg <Action>(FindInPath)
+
+" Recent files (like <leader>fr)
+nmap <leader>fr <Action>(RecentFiles)
+
+" Diagnostics / errors (like <leader>xx)
+nmap <leader>xx <Action>(ActivateProblemsViewToolWindow)
+
+" Open LazyGit equivalent
+nmap <leader>gg <Action>(ActivateVersionControlToolWindow)
+
+" ============================================================
+" Visual mode
+" ============================================================
+
+" Move selection up/down (macOS: Option+j/k)
+vmap ∆ <Action>(MoveLineDown)
+vmap ˚ <Action>(MoveLineUp)
+
+" Indent/de-indent and reselect
+vmap > >gv
+vmap < <gv
+
+" ============================================================
+" Window navigation (like Ctrl+h/j/k/l)
+" ============================================================
+
+nmap <C-h> <C-w>h
+nmap <C-l> <C-w>l
+nmap <C-j> <C-w>j
+nmap <C-k> <C-w>k
